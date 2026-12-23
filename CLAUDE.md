@@ -39,6 +39,8 @@ pass, because the source was legal under the `moduleResolution` it compiles with
 - **`productColor.hero` equals `color.accentHover`**, and a spec pins it. The two product web apps
   wrote `#17285d` inline fourteen times between them — three parts in 255 from the navy the
   palette already had. Collapsing the near-miss shrinks the palette instead of growing it.
+- **Every status colour reads at 4.5 or more on its soft background and on white**, held by `color.spec.ts`. `caution` was
+  4.45 until 2026-12-23. The same value stands in `iveri-design-system` (`tokens.json` and `design.md`): change both.
 - **`positive` / `caution` / `critical`**, matching the design standard and six web panels. The
   mobile apps' `success` / `warning` / `danger` are aliases in their own `theme.ts`.
 - **The radii and the motion scale are a copy of `design-system/tokens.json`**, which is outside

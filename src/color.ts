@@ -65,7 +65,7 @@ export const color = {
      * an accent badge the same badge. */
     positive: '#157A4B',
     positiveSoft: '#E3F5EA',
-    caution: '#9A6412',
+    caution: '#925F11',
     cautionSoft: '#FBF1DC',
     critical: '#BE2C3C',
     criticalSoft: '#FBE9EB',

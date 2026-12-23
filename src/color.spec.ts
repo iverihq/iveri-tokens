@@ -3,6 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { color, productColor, toRgbChannels } from './color.js';
 import { duration, easing, radius } from './scale.js';
 
+/** WCAG relative luminance, and the contrast of two colours. */
+function luminance(hex: string): number {
+    const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
+        const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrast(first: string, second: string): number {
+    const [light = 0, dark = 0] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+
+    return (light + 0.05) / (dark + 0.05);
+}
+
 /**
  * What these pin is the thing three repositories could not check for themselves: each of the
  * fleet's copies of this palette carried a spec, and each said in its own comment that it could
@@ -53,6 +70,21 @@ describe('color', () => {
         // They were the same navy in four of the six panels, which made an info badge and an
         // accent badge the same badge: two meanings, one appearance.
         expect(color.info).not.toBe(color.accent);
+    });
+
+    it('keeps every status readable on its own soft background and on white', () => {
+        // `caution` stood at 4.45 on its badge, just under the 4.5 that small text needs, and nobody could see it.
+        const pairs = [
+            [color.positive, color.positiveSoft],
+            [color.caution, color.cautionSoft],
+            [color.critical, color.criticalSoft],
+            [color.info, color.infoSoft],
+        ] as const;
+
+        for (const [text, soft] of pairs) {
+            expect(contrast(text, soft)).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(text, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+        }
     });
 
     it('holds the hero navy the deep accent already was', () => {
