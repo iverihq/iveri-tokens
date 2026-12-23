@@ -1,6 +1,6 @@
 {
   "name": "@iveri/tokens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The Iveri design tokens — one copy of the palette, the radii and the motion scale, for the web and for React Native. Zero runtime dependencies.",
   "license": "MIT",
   "repository": {
