@@ -41,6 +41,8 @@ pass, because the source was legal under the `moduleResolution` it compiles with
   palette already had. Collapsing the near-miss shrinks the palette instead of growing it.
 - **Every status colour reads at 4.5 or more on its soft background and on white**, held by `color.spec.ts`. `caution` was
   4.45 until 2026-12-23. The same value stands in `iveri-design-system` (`tokens.json` and `design.md`): change both.
+- **Every text level reads at 4.5 or more on `surface`, `canvas` and `raised`**, held by the same spec. `faint` was `#8A92A6`,
+  3.1 on white, until 2026-12-24; it is still paler than `muted`. Change it in `iveri-design-system` too.
 - **`positive` / `caution` / `critical`**, matching the design standard and six web panels. The
   mobile apps' `success` / `warning` / `danger` are aliases in their own `theme.ts`.
 - **The radii and the motion scale are a copy of `design-system/tokens.json`**, which is outside

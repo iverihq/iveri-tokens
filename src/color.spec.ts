@@ -66,6 +66,15 @@ describe('color', () => {
         expect(new Set(levels).size).toBe(levels.length);
     });
 
+    it('keeps every text level readable on each background it is written on', () => {
+        // `faint` stood at 3.1 on white until 2026-12-24, and small capitals and chart axes are written in it.
+        for (const text of [color.ink, color.inkSoft, color.muted, color.faint]) {
+            for (const background of [color.surface, color.canvas, color.raised]) {
+                expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+            }
+        }
+    });
+
     it('keeps info distinct from the accent', () => {
         // They were the same navy in four of the six panels, which made an info badge and an
         // accent badge the same badge: two meanings, one appearance.
